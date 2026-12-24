@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldmix · Fold, print, mix</title>
+<meta name="description" content="Foldmix is a calm paper-folding puzzle: fold the sheet, let the wet paint print, match the picture. Support and contact.">
+<link rel="icon" href="icon.png">
+<style>
+  @font-face { font-family:"Young Serif"; src:url(fonts/YoungSerif-Regular.ttf); font-display:swap; }
+  @font-face { font-family:Nunito; src:url(fonts/Nunito-400.ttf); font-weight:400; font-display:swap; }
+  @font-face { font-family:Nunito; src:url(fonts/Nunito-800.ttf); font-weight:800; font-display:swap; }
+  :root { --desk:#e8dfcb; --paper:#fbf6e9; --ink:#5b4126; --pencil:#8c7a62; --line:#e2d7c1; --red:#df7570; --tape:#e9d9a6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--desk); color:var(--ink); font:17px/1.6 Nunito, -apple-system, system-ui, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:40px 20px 72px; }
+  .sheet { position:relative; background:var(--paper); border-radius:18px; padding:44px 32px 34px; box-shadow:0 1px 2px rgba(80,60,30,.12); }
+  .sheet + .sheet { margin-top:22px; }
+  .tape { position:absolute; top:-11px; left:50%; width:96px; height:22px; margin-left:-48px; background:var(--tape); opacity:.85; transform:rotate(-2.5deg); }
+  header { display:flex; align-items:center; gap:18px; }
+  header img { width:76px; height:76px; border-radius:18px; }
+  h1 { font:400 40px/1.05 "Young Serif", Georgia, serif; margin:0; letter-spacing:-.5px; }
+  .tag { color:var(--pencil); font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:13px; margin-top:4px; }
+  h2 { font:400 24px/1.2 "Young Serif", Georgia, serif; margin:0 0 10px; }
+  p { margin:0 0 12px; }
+  ul { margin:0 0 12px; padding-left:20px; }
+  li { margin-bottom:6px; }
+  a { color:var(--ink); text-decoration-color:var(--red); text-underline-offset:3px; }
+  .lang { display:flex; gap:8px; justify-content:flex-end; margin-bottom:14px; font-weight:800; font-size:14px; }
+  .lang button { font:inherit; color:var(--ink); background:transparent; border:1.5px dashed rgba(91,65,38,.35); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .lang button[aria-pressed=true] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .stores { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 4px; }
+  .stores span { background:var(--ink); color:var(--paper); font-weight:800; border-radius:12px; padding:10px 16px; font-size:15px; }
+  .dots { border:0; border-top:1px dotted rgba(91,65,38,.3); margin:22px 0; }
+  footer { text-align:center; color:var(--pencil); font-size:13px; margin-top:26px; }
+  main [lang=tr] { display:none; }
+  body.tr main [lang=en] { display:none; }
+  body.tr main [lang=tr] { display:block; }
+  @media (max-width:480px) { .sheet { padding:40px 22px 28px; } h1 { font-size:34px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang">
+    <button type="button" data-l="en" aria-pressed="true">English</button>
+    <button type="button" data-l="tr" aria-pressed="false">Türkçe</button>
+  </div>
+
+  <div class="sheet">
+    <div class="tape"></div>
+    <header>
+      <img src="icon.png" alt="Foldmix icon">
+      <div>
+        <h1>Foldmix</h1>
+        <div class="tag" lang="en">Fold · Print · Mix</div>
+        <div class="tag" lang="tr">Katla · Bas · Karıştır</div>
+      </div>
+    </header>
+    <hr class="dots">
+    <div lang="en">
+      <p>A calm paper-folding puzzle. Fold the sheet and the wet paint prints a mirror copy on the other side. Match the picture in as few folds as you can.</p>
+      <ul>
+        <li>84 hand-made levels in 7 chapters</li>
+        <li>Corner folds, masking tape, correction fluid and colour mixing</li>
+        <li>No timers, no lives, no account. Play offline.</li>
+      </ul>
+      <div class="stores"><span>App Store</span><span>Google Play</span></div>
+    </div>
+    <div lang="tr">
+      <p>Sakin bir kâğıt katlama bulmacası. Kâğıdı katla, ıslak boya karşı tarafa aynası gibi bassın. Resmi olabildiğince az katlamayla yap.</p>
+      <ul>
+        <li>7 ünitede 84 elle hazırlanmış bölüm</li>
+        <li>Köşeden katlama, maskeleme bandı, daksil ve renk karışımı</li>
+        <li>Süre yok, can yok, hesap yok. İnternetsiz oynanır.</li>
+      </ul>
+      <div class="stores"><span>App Store</span><span>Google Play</span></div>
+    </div>
+  </div>
+
+  <div class="sheet" id="support">
+    <div lang="en">
+      <h2>Support</h2>
+      <p>Found a bug, stuck on a level or have an idea? Write to us at <a href="mailto:info@yeniprojeler.com?subject=Foldmix">info@yeniprojeler.com</a>. You can also reach us from inside the game: Workshop › Write to us.</p>
+      <h2 style="margin-top:22px">Questions</h2>
+      <p><strong>Is my progress saved?</strong> Yes, on your device. Deleting the app deletes your progress.</p>
+      <p><strong>Stuck?</strong> Tap Hint. The first hint in each level is free; more hints cost gold leaf or a short ad.</p>
+      <p><strong>Sound or vibration?</strong> Tap the roller button next to the Foldmix title to open the Workshop.</p>
+      <p><a href="privacy/">Privacy policy</a></p>
+    </div>
+    <div lang="tr">
+      <h2>Destek</h2>
+      <p>Bir hata mı buldun, bir bölümde mi takıldın, bir fikrin mi var? Bize <a href="mailto:info@yeniprojeler.com?subject=Foldmix">info@yeniprojeler.com</a> adresinden yaz. Oyunun içinden de ulaşabilirsin: Atölye › Bize yaz.</p>
+      <h2 style="margin-top:22px">Sorular</h2>
+      <p><strong>İlerlemem kaydediliyor mu?</strong> Evet, cihazında. Uygulamayı silersen ilerlemen de silinir.</p>
+      <p><strong>Takıldın mı?</strong> İpucu'na dokun. Her bölümün ilk ipucu ücretsiz; sonrakiler varak ya da kısa bir reklamla.</p>
+      <p><strong>Ses ve titreşim?</strong> Foldmix yazısının yanındaki merdane düğmesine dokunup Atölye'yi aç.</p>
+      <p><a href="privacy/#tr">Gizlilik politikası</a></p>
+    </div>
+  </div>
+
+  <footer>© 2026 yeniprojeler</footer>
+</main>
+<script>
+  const set = l => {
+    document.body.classList.toggle('tr', l === 'tr');
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  };
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => set(b.dataset.l));
+  if ((navigator.language || '').toLowerCase().startsWith('tr')) set('tr');
+</script>
+</body>
+</html>
